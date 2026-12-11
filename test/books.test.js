@@ -16,3 +16,9 @@ test("a page that runs past the end of the list returns only the remaining books
   assert.deepEqual(page.items.map((b) => b.id), [4, 5]);
   assert.deepEqual(listBooks({ offset: 10, limit: 10 }).items, []);
 });
+
+test("a negative offset is treated as 0", () => {
+  const page = listBooks({ offset: -2, limit: 2 });
+  assert.equal(page.offset, 0);
+  assert.deepEqual(page.items.map((b) => b.id), [1, 2]);
+});
