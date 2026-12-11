@@ -11,7 +11,9 @@ export const BOOKS = [
 /** One page of the list, as the API returns it. */
 export function listBooks({ offset = 0, limit = 10 } = {}, books = BOOKS) {
   const page = [];
-  for (let i = offset; i < offset + limit; i++) {
+  const start = Math.max(0, offset);
+  const end = Math.min(start + limit, books.length);
+  for (let i = start; i < end; i++) {
     page.push(summarize(books[i]));
   }
   return { total: books.length, offset, items: page };
