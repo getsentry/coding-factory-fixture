@@ -10,8 +10,9 @@ export const BOOKS = [
 
 /** One page of the list, as the API returns it. */
 export function listBooks({ offset = 0, limit = 10 } = {}, books = BOOKS) {
+  if (offset < 0) offset = 0; // a negative offset starts at the beginning
   const page = [];
-  for (let i = offset; i < offset + limit; i++) {
+  for (let i = offset; i < Math.min(offset + limit, books.length); i++) {
     page.push(summarize(books[i]));
   }
   return { total: books.length, offset, items: page };
