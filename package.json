@@ -6,11 +6,17 @@
     "node": ">=24.2"
   },
   "scripts": {
-    "start": "node src/server.js",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "probe": "node scripts/probe.mjs"
+    "probe": "node scripts/probe.ts",
+    "fire": "node scripts/fire.ts"
   },
   "dependencies": {
     "@sentry/node": "11.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
   }
 }
