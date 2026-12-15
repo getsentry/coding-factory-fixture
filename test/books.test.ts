@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { listBooks } from "../src/books.js";
+import { listBooks } from "../src/books.ts";
 
 test("the first page lists books in order with a byline", () => {
   const page = listBooks({ offset: 0, limit: 2 });
