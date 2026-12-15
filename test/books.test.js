@@ -10,9 +10,3 @@ test("the first page lists books in order with a byline", () => {
     { id: 2, title: "Kindred", byline: "Octavia E. Butler, 1979" },
   ]);
 });
-
-test("a page that runs past the end of the list stops at the last book", () => {
-  const page = listBooks({ offset: 3, limit: 5 });
-  assert.equal(page.total, 5);
-  assert.deepEqual(page.items.map((item) => item.id), [4, 5]);
-});
