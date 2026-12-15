@@ -2,9 +2,15 @@
   "name": "coding-factory-fixture",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24.2"
+  },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "probe": "node scripts/probe.mjs"
+  },
+  "dependencies": {
+    "@sentry/node": "11.26.0"
   }
 }
