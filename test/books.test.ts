@@ -16,3 +16,9 @@ test("a page running past the end of the list is shortened instead of throwing",
   assert.deepEqual(page.items.map((b) => b.id), [4, 5]);
   assert.deepEqual(listBooks({ offset: 9, limit: 2 }).items, []);
 });
+
+test("fractional and negative offsets use slice semantics", () => {
+  assert.deepEqual(listBooks({ offset: 0.5, limit: 2 }).items.map((b) => b.id), [1, 2]);
+  assert.deepEqual(listBooks({ offset: -2, limit: 10 }).items.map((b) => b.id), [4, 5]);
+  assert.deepEqual(listBooks({ offset: Number.NaN, limit: 2 }).items, []);
+});
