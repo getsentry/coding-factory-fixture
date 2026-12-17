@@ -10,10 +10,8 @@ export const BOOKS = [
 
 /** One page of the list, as the API returns it. */
 export function listBooks({ offset = 0, limit = 10 } = {}, books = BOOKS) {
-  const page = [];
-  for (let i = offset; i < offset + limit; i++) {
-    page.push(summarize(books[i]!));
-  }
+  // slice() bounds the page to the list and matches matchesPage in app.ts for fractional/negative inputs.
+  const page = books.slice(offset, offset + limit).map(summarize);
   return { total: books.length, offset, items: page };
 }
 
