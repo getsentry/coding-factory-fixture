@@ -33,7 +33,8 @@ test("the release links each page and any exception to the incoming request", as
   const results = await localProbe();
   await close(5000);
   assert.equal(results[0]?.correct, true);
-  for (const { page, correct, status } of results) {
+  for (const { page, correct, status, release } of results) {
+    assert.equal(release, "candidate");
     const span = spans.find((s) => s.attributes["books.page"]?.value === page);
     assert.ok(span);
     const request = spans.find((s) => s.span_id === span.parent_span_id);

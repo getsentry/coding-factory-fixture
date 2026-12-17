@@ -16,6 +16,8 @@ export function booksServer() {
       response.writeHead(404).end();
       return;
     }
+    const release = Sentry.getClient()?.getOptions().release ?? process.env.SENTRY_RELEASE;
+    if (release) response.setHeader("x-fixture-release", release);
     const offset = Number(url.searchParams.get("offset") ?? 0);
     const limit = Number(url.searchParams.get("limit") ?? 10);
     const path = offset + limit > BOOKS.length ? "last" : offset === 0 ? "first" : "other";
